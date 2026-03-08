@@ -1,0 +1,16 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^python -m py_compile models\\.py services/escalation_service\\.py services/notification_service\\.py routers/escalations\\.py routers/followups\\.py main\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -c \"from main import app; print\\('✅ Main app imports successfully'\\); print\\(f'Registered routes: \\{len\\(app\\.routes\\)\\}'\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -c \"from main import app; print\\(f'✅ Main app initialized'\\); print\\(f'Routes: \\{len\\(app\\.routes\\)\\}'\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

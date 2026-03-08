@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	start(start)
+	router(router)
+	auth_guard(auth_guard)
+	login_flow(login_flow)
+	assistant_agent(assistant_agent)
+	execute_tools(execute_tools)
+	response(response)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> start;
+	assistant_agent --> execute_tools;
+	auth_guard -.-> assistant_agent;
+	auth_guard -.-> login_flow;
+	execute_tools -.-> login_flow;
+	execute_tools -.-> response;
+	login_flow -.-> execute_tools;
+	login_flow -.-> response;
+	router -.-> auth_guard;
+	router -.-> login_flow;
+	start --> router;
+	response --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
